@@ -102,6 +102,8 @@ export function createInkstoneMcpServer(options: InkstoneMcpServerOptions): McpS
       }),
       outputSchema: z.object({
         results: z.array(z.object({ id: z.string(), title: z.string(), url: z.string().url() })),
+        mode: z.enum(['lexical', 'semantic', 'hybrid'])
+          .describe('Which retrieval the server actually used'),
       }),
       annotations: readOnlyAnnotations(),
     },
